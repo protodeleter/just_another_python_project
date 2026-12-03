@@ -8,8 +8,15 @@ class DialogView(QDialog):
 
         self.ui = Ui_Dialog()
         self.ui.setupUi(self)
-        for row in range(1, self.ui.formLayout.rowCount()):
-            self.ui.formLayout.setRowVisible(row, False)
+
+        self.setTabOrder(self.ui.barcodeLineEdit, self.ui.item_title)
+        # self.setTabOrder(self.ui.nameInput, self.ui.quantityInput)
+        self.setTabOrder(self.ui.item_title, self.ui.pushButton)
+
+        self.ui.barcodeLineEdit.setFocus()
+
+        # for row in range(1, self.ui.formLayout.rowCount()):
+        #     self.ui.formLayout.setRowVisible(row, False)
 
 
 

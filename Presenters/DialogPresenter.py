@@ -23,15 +23,15 @@ class DialogPresenter:
         # validator.validate(field.text(), field.cursorPosition())
         validation_state = validator.validate(field.text(),field.cursorPosition())
 
-        print(validation_state[0] )
 
         if validation_state[0] == QValidator.State.Intermediate:
             field.setStyleSheet(
-                field.styleSheet() + "\nQLineEdit { border: 2px solid red; }"
+                field.styleSheet() + "\nQLineEdit { border: 1px solid #ff4268; }"
             )
         else:
-            field.setStyleSheet("")
-
+            field.setStyleSheet(
+                field.styleSheet() + "\nQLineEdit {  border: 1px solid #555555; }"
+            )
 
         # for row in range(1, form.rowCount()):
             # form.setRowVisible(row, is_valid)
