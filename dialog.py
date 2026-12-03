@@ -55,6 +55,7 @@ class Ui_Dialog(object):
 "    border: 1px solid #555555;\n"
 "    border-radius: 4px;\n"
 "    padding: 10px;\n"
+"margin-bottom: 20px;\n"
 "}")
 
         self.formLayout.setWidget(0, QFormLayout.ItemRole.FieldRole, self.barcodeLineEdit)
@@ -62,7 +63,22 @@ class Ui_Dialog(object):
         self.pushButton = QPushButton(self.formLayoutWidget)
         self.pushButton.setObjectName(u"pushButton")
 
-        self.formLayout.setWidget(1, QFormLayout.ItemRole.LabelRole, self.pushButton)
+        self.formLayout.setWidget(2, QFormLayout.ItemRole.LabelRole, self.pushButton)
+
+        self.item_title = QLineEdit(self.formLayoutWidget)
+        self.item_title.setObjectName(u"item_title")
+        self.item_title.setMinimumSize(QSize(250, 0))
+        self.item_title.setStyleSheet(u"QLineEdit {\n"
+"    background-color: #1e1e1e;\n"
+"    color: #ffffff;\n"
+"    border: 1px solid #555555;\n"
+"    border-radius: 4px;\n"
+"    padding: 10px;\n"
+"	width: 100%;\n"
+"	margin-bottom: 20px;\n"
+"}")
+
+        self.formLayout.setWidget(1, QFormLayout.ItemRole.SpanningRole, self.item_title)
 
 
         self.retranslateUi(Dialog)
@@ -77,5 +93,6 @@ class Ui_Dialog(object):
         self.barcodeLabel.setText(QCoreApplication.translate("Dialog", u"Barcode", None))
         self.barcodeLineEdit.setPlaceholderText(QCoreApplication.translate("Dialog", u"Scan barcode or entrer manually", None))
         self.pushButton.setText(QCoreApplication.translate("Dialog", u"PushButton", None))
+        self.item_title.setPlaceholderText(QCoreApplication.translate("Dialog", u"Item title", None))
     # retranslateUi
 

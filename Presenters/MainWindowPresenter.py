@@ -24,7 +24,4 @@ class MainWindowPresenter:
         presenter = DialogPresenter(dialog,self.repository)
         dialog.exec()
 
-    def show_popup(self):
-        pass
-
         # self.repository.add_contact(name, email)
