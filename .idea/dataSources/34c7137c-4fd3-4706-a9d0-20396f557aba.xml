@@ -3,7 +3,7 @@
   <database-model serializer="dbm" dbms="POSTGRES" family-id="POSTGRES" format-version="4.55">
     <root id="1">
       <DateStyle>mdy</DateStyle>
-      <IntrospectionStateNumber>754</IntrospectionStateNumber>
+      <IntrospectionStateNumber>756</IntrospectionStateNumber>
       <ServerVersion>17.12</ServerVersion>
       <StartupTime>1795772306</StartupTime>
       <TimeZones>true ACDT
@@ -699,7 +699,7 @@ false posixrules
 13283||10|C|G
 13283||-9223372036854775808|U|G
 13283||10|U|G</Grants>
-      <IntrospectionStateNumber>754</IntrospectionStateNumber>
+      <IntrospectionStateNumber>756</IntrospectionStateNumber>
       <ObjectId>16384</ObjectId>
       <OwnerName>appuser</OwnerName>
     </database>
@@ -4127,11 +4127,11 @@ false posixrules
       <AutoIntrospectionLevel>3</AutoIntrospectionLevel>
       <Comment>standard public schema</Comment>
       <Current>1</Current>
-      <LastIntrospectionL1Xid>754</LastIntrospectionL1Xid>
-      <LastIntrospectionL2Xid>754</LastIntrospectionL2Xid>
-      <LastIntrospectionL3Xid>754</LastIntrospectionL3Xid>
+      <LastIntrospectionL1Xid>756</LastIntrospectionL1Xid>
+      <LastIntrospectionL2Xid>756</LastIntrospectionL2Xid>
+      <LastIntrospectionL3Xid>756</LastIntrospectionL3Xid>
       <LastIntrospectionLevel>3</LastIntrospectionLevel>
-      <LastIntrospectionLocalTimestamp>2026-11-27.09:55:38</LastIntrospectionLocalTimestamp>
+      <LastIntrospectionLocalTimestamp>2026-12-04.11:24:19</LastIntrospectionLocalTimestamp>
       <LastIntrospectionVersion>260210</LastIntrospectionVersion>
       <ObjectId>2200</ObjectId>
       <StateNumber>532</StateNumber>
@@ -4140,7 +4140,7 @@ false posixrules
     <table id="266" parent="265" name="items">
       <DetailsLevel>2</DetailsLevel>
       <ObjectId>16390</ObjectId>
-      <StateNumber>753</StateNumber>
+      <StateNumber>755</StateNumber>
       <AccessMethodId>2</AccessMethodId>
       <OwnerName>appuser</OwnerName>
     </table>
@@ -4179,7 +4179,14 @@ false posixrules
       <StoredType>timestamp with time zone|0s</StoredType>
       <TypeId>1184</TypeId>
     </column>
-    <index id="272" parent="266" name="Items_pkey">
+    <column id="272" parent="266" name="barcode">
+      <NotNull>1</NotNull>
+      <Position>6</Position>
+      <StateNumber>755</StateNumber>
+      <StoredType>bigint|0s</StoredType>
+      <TypeId>20</TypeId>
+    </column>
+    <index id="273" parent="266" name="Items_pkey">
       <ColNames>id</ColNames>
       <ObjectId>16396</ObjectId>
       <Primary>1</Primary>
@@ -4187,7 +4194,7 @@ false posixrules
       <Unique>1</Unique>
       <AccessMethodId>403</AccessMethodId>
     </index>
-    <key id="273" parent="266" name="Items_pkey">
+    <key id="274" parent="266" name="Items_pkey">
       <ObjectId>16397</ObjectId>
       <Primary>1</Primary>
       <StateNumber>752</StateNumber>

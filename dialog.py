@@ -15,15 +15,15 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QAbstractButton, QApplication, QDialog, QDialogButtonBox,
-    QFormLayout, QLabel, QLineEdit, QPushButton,
-    QSizePolicy, QWidget)
+from PySide6.QtWidgets import (QAbstractButton, QAbstractSpinBox, QApplication, QDialog,
+    QDialogButtonBox, QFormLayout, QLabel, QLineEdit,
+    QPushButton, QSizePolicy, QSpinBox, QWidget)
 
 class Ui_Dialog(object):
     def setupUi(self, Dialog):
         if not Dialog.objectName():
             Dialog.setObjectName(u"Dialog")
-        Dialog.resize(500, 400)
+        Dialog.resize(630, 581)
         Dialog.setMinimumSize(QSize(250, 0))
         Dialog.setMaximumSize(QSize(1280, 16777215))
         self.buttonBox = QDialogButtonBox(Dialog)
@@ -33,7 +33,7 @@ class Ui_Dialog(object):
         self.buttonBox.setStandardButtons(QDialogButtonBox.StandardButton.Cancel|QDialogButtonBox.StandardButton.Ok)
         self.formLayoutWidget = QWidget(Dialog)
         self.formLayoutWidget.setObjectName(u"formLayoutWidget")
-        self.formLayoutWidget.setGeometry(QRect(40, 30, 411, 311))
+        self.formLayoutWidget.setGeometry(QRect(40, 30, 411, 361))
         self.formLayout = QFormLayout(self.formLayoutWidget)
         self.formLayout.setObjectName(u"formLayout")
         self.formLayout.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapAllRows)
@@ -41,7 +41,7 @@ class Ui_Dialog(object):
         self.barcodeLabel = QLabel(self.formLayoutWidget)
         self.barcodeLabel.setObjectName(u"barcodeLabel")
         font = QFont()
-        font.setPointSize(20)
+        font.setPointSize(16)
         self.barcodeLabel.setFont(font)
 
         self.formLayout.setWidget(0, QFormLayout.ItemRole.LabelRole, self.barcodeLabel)
@@ -60,11 +60,6 @@ class Ui_Dialog(object):
 
         self.formLayout.setWidget(0, QFormLayout.ItemRole.FieldRole, self.barcodeLineEdit)
 
-        self.pushButton = QPushButton(self.formLayoutWidget)
-        self.pushButton.setObjectName(u"pushButton")
-
-        self.formLayout.setWidget(2, QFormLayout.ItemRole.LabelRole, self.pushButton)
-
         self.item_title = QLineEdit(self.formLayoutWidget)
         self.item_title.setObjectName(u"item_title")
         self.item_title.setMinimumSize(QSize(250, 0))
@@ -80,6 +75,32 @@ class Ui_Dialog(object):
 
         self.formLayout.setWidget(1, QFormLayout.ItemRole.SpanningRole, self.item_title)
 
+        self.quantity = QSpinBox(self.formLayoutWidget)
+        self.quantity.setObjectName(u"quantity")
+        font1 = QFont()
+        font1.setPointSize(20)
+        self.quantity.setFont(font1)
+        self.quantity.setStyleSheet(u"QSpinBox{\n"
+"	width: 100px;\n"
+"	height: 35px;\n"
+"	padding-left: 10px\n"
+"}\n"
+"QSpinBox::up-button,\n"
+"QSpinBox::down-button {\n"
+"    width: 25px;\n"
+"}")
+        self.quantity.setWrapping(False)
+        self.quantity.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.PlusMinus)
+        self.quantity.setProperty(u"showGroupSeparator", True)
+        self.quantity.setMinimum(1)
+
+        self.formLayout.setWidget(2, QFormLayout.ItemRole.LabelRole, self.quantity)
+
+        self.pushButton = QPushButton(self.formLayoutWidget)
+        self.pushButton.setObjectName(u"pushButton")
+
+        self.formLayout.setWidget(3, QFormLayout.ItemRole.LabelRole, self.pushButton)
+
 
         self.retranslateUi(Dialog)
         self.buttonBox.accepted.connect(Dialog.accept)
@@ -92,7 +113,9 @@ class Ui_Dialog(object):
         Dialog.setWindowTitle(QCoreApplication.translate("Dialog", u"Dialog", None))
         self.barcodeLabel.setText(QCoreApplication.translate("Dialog", u"Barcode", None))
         self.barcodeLineEdit.setPlaceholderText(QCoreApplication.translate("Dialog", u"Scan barcode or entrer manually", None))
-        self.pushButton.setText(QCoreApplication.translate("Dialog", u"PushButton", None))
         self.item_title.setPlaceholderText(QCoreApplication.translate("Dialog", u"Item title", None))
+        self.quantity.setSpecialValueText("")
+        self.quantity.setPrefix(QCoreApplication.translate("Dialog", u"Quantity ", None))
+        self.pushButton.setText(QCoreApplication.translate("Dialog", u"PushButton", None))
     # retranslateUi
 

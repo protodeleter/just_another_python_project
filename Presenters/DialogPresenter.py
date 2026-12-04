@@ -1,53 +1,48 @@
-from PySide6.QtGui import QValidator, QColor
-from PySide6.QtWidgets import QDialog, QMessageBox
-from Repositories.ItemRepository import ItemRepository
+
 
 from Views.DialogView import DialogView
-from Services.validation import Validator
 
 class DialogPresenter:
+
+    __ui = None
+    __view = None
+    __item_title = None
+    __repository = None
+    __barcode = None
+    __quantity = None
+
+
     def __init__(self, view: DialogView, repository):
         self.view = view
         self.view.ui.pushButton.clicked.connect(self.on_submit)
         self.repository = repository
 
+        self.__ui = self.view.ui
 
-        self.view.ui.barcodeLineEdit.textChanged.connect(
-            self.on_first_field_changed
+        self.__quantity = self.__ui.quantity
+        self.__item_title = self.__ui.item_title
+        self.__barcode = self.__ui.barcodeLineEdit
+
+
+        self.__ui.barcodeLineEdit.textChanged.connect(
+            self.view.on_first_field_changed
         )
 
-    def on_first_field_changed(self):
-        field = self.view.ui.barcodeLineEdit
-
-        validator = Validator()
-        # validator.validate(field.text(), field.cursorPosition())
-        validation_state = validator.validate(field.text(),field.cursorPosition())
+        self.__ui.item_title.textChanged.connect(
+            self.view.on_second_field_changed
+        )
 
 
-        if validation_state[0] == QValidator.State.Intermediate:
-            field.setStyleSheet(
-                field.styleSheet() + "\nQLineEdit { border: 1px solid #ff4268; }"
-            )
-        else:
-            field.setStyleSheet(
-                field.styleSheet() + "\nQLineEdit {  border: 1px solid #555555; }"
-            )
 
-        # for row in range(1, form.rowCount()):
-            # form.setRowVisible(row, is_valid)
 
 
     def on_submit(self):
-        value = self.view.ui.barcodeLineEdit.text()
-        value2 = self.view.ui.item_title.text()
+        value = self.__barcode.text()
+        value2 = self.__item_title.text()
+        value3 = self.__quantity.text()
 
+        data = {"barcode": value, "title": value2, "quantity": value3}
 
-
-        if not value or not value2:
-            self.view.show_error( "Please fill all the required fields." )
-            return
-
-        number = int(value)
-        self.repository.insert_item(value)
+        self.repository.insert_item(data)
 
 

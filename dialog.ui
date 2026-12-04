@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>500</width>
-    <height>400</height>
+    <width>630</width>
+    <height>581</height>
    </rect>
   </property>
   <property name="minimumSize">
@@ -47,7 +47,7 @@
      <x>40</x>
      <y>30</y>
      <width>411</width>
-     <height>311</height>
+     <height>361</height>
     </rect>
    </property>
    <layout class="QFormLayout" name="formLayout">
@@ -63,9 +63,6 @@
       </property>
       <property name="text">
        <string>Barcode</string>
-      </property>
-      <property name="buddy">
-       <cstring></cstring>
       </property>
      </widget>
     </item>
@@ -92,13 +89,6 @@ margin-bottom: 20px;
       </property>
      </widget>
     </item>
-    <item row="2" column="0">
-     <widget class="QPushButton" name="pushButton">
-      <property name="text">
-       <string>PushButton</string>
-      </property>
-     </widget>
-    </item>
     <item row="1" column="0" colspan="2">
      <widget class="QLineEdit" name="item_title">
       <property name="minimumSize">
@@ -120,6 +110,51 @@ margin-bottom: 20px;
       </property>
       <property name="placeholderText">
        <string>Item title</string>
+      </property>
+     </widget>
+    </item>
+    <item row="2" column="0">
+     <widget class="QSpinBox" name="quantity">
+      <property name="font">
+       <font>
+        <pointsize>20</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+	width: 100px;
+	height: 35px;
+	padding-left: 10px
+}
+QSpinBox::up-button,
+QSpinBox::down-button {
+    width: 25px;
+}</string>
+      </property>
+      <property name="wrapping">
+       <bool>false</bool>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::ButtonSymbols::PlusMinus</enum>
+      </property>
+      <property name="specialValueText">
+       <string/>
+      </property>
+      <property name="showGroupSeparator" stdset="0">
+       <bool>true</bool>
+      </property>
+      <property name="prefix">
+       <string>Quantity </string>
+      </property>
+      <property name="minimum">
+       <number>1</number>
+      </property>
+     </widget>
+    </item>
+    <item row="3" column="0">
+     <widget class="QPushButton" name="pushButton">
+      <property name="text">
+       <string>PushButton</string>
       </property>
      </widget>
     </item>

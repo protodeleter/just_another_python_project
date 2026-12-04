@@ -37,5 +37,17 @@ class ItemRepository:
 
 
     def insert_item(self, item_data):
-        pass
+
+        print(item_data)
+
+        barcode = item_data["barcode"]
+        title = item_data["title"]
+        quantity = item_data["quantity"]
+
+        with self.connection_factory() as conn:
+            with conn.cursor() as cursor:
+                cursor.execute(
+                    'INSERT INTO public."items" (title, quantity, barcode) VALUES (%s, %s, %s)',
+                    (title, quantity, barcode)
+                )
 
