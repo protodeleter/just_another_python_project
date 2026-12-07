@@ -19,13 +19,23 @@
      <rect>
       <x>20</x>
       <y>60</y>
-      <width>591</width>
-      <height>192</height>
+      <width>831</width>
+      <height>231</height>
      </rect>
     </property>
     <column>
      <property name="text">
+      <string>id</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
       <string>Title</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Quantity</string>
      </property>
     </column>
     <column>
@@ -35,12 +45,12 @@
     </column>
     <column>
      <property name="text">
-      <string>New Column</string>
+      <string>Created</string>
      </property>
     </column>
     <column>
      <property name="text">
-      <string>Created</string>
+      <string>Updated</string>
      </property>
     </column>
     <column>
@@ -63,16 +73,7 @@
     </property>
    </widget>
   </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1280</width>
-     <height>33</height>
-    </rect>
-   </property>
-  </widget>
+  <widget class="QMenuBar" name="menubar"/>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
  <resources/>

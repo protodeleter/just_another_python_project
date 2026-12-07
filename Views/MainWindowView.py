@@ -21,21 +21,28 @@ class MainWindow(QMainWindow):
 
     def render_table(self, data):
         table = self.ui.tableWidget
-        table.setColumnCount(5)
+
+        table.setColumnCount(7)
         table.setRowCount(len(data))
-        table.setHorizontalHeaderLabels(["Title", "Barcode", "Created", "Updated", "Action"])
+
+        table.setHorizontalHeaderLabels([
+            "id", "Title", "Quantity", "Barcode",
+            "Created", "Updated", "Action"
+        ])
+
         for row_index, record in enumerate(data):
             for col_index, value in enumerate(record):
-                if col_index == 4:
-                    self.button = QPushButton("Click Me", self)
-                    table.setCellWidget(row_index, col_index , self.button)
-                    self.button.clicked.connect(
-                        lambda checked=False, item_id=record[0]:
-                        self.item_clicked.emit(item_id)
-                    )
-                else:
-                    table.setItem(
-                        row_index,
-                        col_index,
-                        QTableWidgetItem(str(value))
-                    )
+                table.setItem(
+                    row_index,
+                    col_index,
+                    QTableWidgetItem(str(value))
+                )
+
+            # Add button in column 6
+            button = QPushButton("Click Me")
+            table.setCellWidget(row_index, 6, button)
+
+            button.clicked.connect(
+                lambda checked=False, item_id=record[0]:
+                self.item_clicked.emit(item_id)
+            )

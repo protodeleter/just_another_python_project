@@ -42,6 +42,7 @@ class DialogView(QDialog):
 
 
 
+
     def on_first_field_changed(self):
         field = self.__barcode
 

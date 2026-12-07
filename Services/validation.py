@@ -23,6 +23,4 @@ class Validator(QValidator):
 
     def validate(self, text, pos, ):
         state = self.validate_barcode_field(text)
-
-
         return state, text, pos

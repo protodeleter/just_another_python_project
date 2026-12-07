@@ -7,25 +7,28 @@ from Repositories.ItemRepository import ItemRepository
 from Services import database
 from Services.database import get_connection
 from Views.MainWindowView import MainWindow
+from Services.install import Install
 
-
-try:
-    with database.get_connection() as conn:
-        result = conn.execute(
-            "SELECT table_schema, table_name FROM information_schema.tables WHERE table_type = 'BASE TABLE' AND table_schema NOT IN ('pg_catalog', 'information_schema') ORDER BY table_schema, table_name" ).fetchone()
-
-        print("Connected successfully!")
-        print("Database:", result[0])
-        print("User:", result[1])
-
-except Exception as error:
-    print("Connection failed:", error)
+# try:
+#     with database.get_connection() as conn:
+#         result = conn.execute(
+#             "SELECT table_schema, table_name FROM information_schema.tables WHERE table_type = 'BASE TABLE' AND table_schema NOT IN ('pg_catalog', 'information_schema') ORDER BY table_schema, table_name" ).fetchone()
+#
+#         print("Connected successfully!")
+#         print("Database:", result[0])
+#         print("User:", result[1])
+#
+# except Exception as error:
+#     print("Connection failed:", error)
 
 
 
 
 
 def main():
+
+    Install.install()
+
     app = QApplication(sys.argv)
     main_view = MainWindow()
     repository = ItemRepository(get_connection)
