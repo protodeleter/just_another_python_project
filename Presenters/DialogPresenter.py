@@ -1,4 +1,5 @@
-
+from PySide6.QtGui import QValidator
+from PySide6.QtWidgets import QMessageBox
 
 from Views.DialogView import DialogView
 from Services.validation import Validator
@@ -15,7 +16,7 @@ class DialogPresenter:
 
     def __init__(self, view: DialogView, repository, mainpresenter):
         self.view = view
-        self.view.ui.pushButton.clicked.connect(self.on_submit)
+
 
         self.view.ui.buttonBox.accepted.connect( self.on_submit )
 
@@ -41,12 +42,13 @@ class DialogPresenter:
 
 
 
+
+
     def on_submit(self):
         value = self.__barcode.text()
         value2 = self.__item_title.text()
         value3 = self.__quantity.value()
 
-        if Validator.validate_barcode_field(value)
 
         data = {"barcode": value, "title": value2, "quantity": value3}
 

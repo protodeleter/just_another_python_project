@@ -1,6 +1,6 @@
-from PySide6.QtCore import QRegularExpression
+from PySide6.QtCore import QRegularExpression, QEvent
 from PySide6.QtGui import QValidator, QIntValidator, QRegularExpressionValidator
-from PySide6.QtWidgets import QDialog, QMessageBox
+from PySide6.QtWidgets import QDialog, QMessageBox, QDialogButtonBox
 from Services.validation import Validator
 
 from dialog import Ui_Dialog
@@ -10,7 +10,6 @@ class DialogView(QDialog):
     __item_title = None
     __quantity = None
     __layout = None
-    __pushButton = None
 
 
     def __init__(self, parent=None):
@@ -19,10 +18,12 @@ class DialogView(QDialog):
         self.ui = Ui_Dialog()
         self.ui.setupUi(self)
 
+        self.ui.buttonBox.button(QDialogButtonBox.Ok).hide()
+
+
         self.__barcode = self.ui.barcodeLineEdit
         self.__item_title = self.ui.item_title
         self.__quantity = self.ui.quantity
-        self.__pushButton = self.ui.pushButton
         self.__layout = self.ui.formLayout
 
         regex = QRegularExpression(r"^\d{10}$")
@@ -36,10 +37,10 @@ class DialogView(QDialog):
 
         self.setTabOrder(self.__barcode, self.ui.item_title)
         # self.setTabOrder(self.ui.nameInput, self.ui.quantityInput)
-        self.setTabOrder(self.__item_title, self.__pushButton)
+        # self.setTabOrder(self.__item_title, self.__pushButton)
 
         self.__barcode.setFocus()
-
+        self.__item_title.installEventFilter(self)
 
 
 
@@ -56,15 +57,24 @@ class DialogView(QDialog):
             )
             self.__layout.setRowVisible(1, False)
             self.__layout.setRowVisible(2, False)
-            self.__layout.setRowVisible(3, False)
+            self.ui.buttonBox.button(QDialogButtonBox.Ok).hide()
         else:
             field.setStyleSheet(
                 field.styleSheet() + "\nQLineEdit {  border: 1px solid #555555; }"
             )
             self.__layout.setRowVisible(1, True)
             self.__item_title.setFocus()
+            self.ui.buttonBox.button(QDialogButtonBox.Ok).show()
 
+    def eventFilter(self, obj, event):
+        if obj is self.__item_title:
+            if event.type() == QEvent.Type.FocusIn:
+                print("Field received focus")
 
+            elif event.type() == QEvent.Type.FocusOut:
+                print("Field lost focus")
+
+        return super().eventFilter(obj, event)
 
     def on_second_field_changed(self):
 
@@ -76,13 +86,14 @@ class DialogView(QDialog):
                 field.styleSheet() + "\nQLineEdit { border: 1px solid #ff4268; }"
             )
             self.__layout.setRowVisible(2, False)
-            self.__layout.setRowVisible(3, False)
+            self.ui.buttonBox.button(QDialogButtonBox.Ok).hide()
         else:
             field.setStyleSheet(
                 field.styleSheet() + "\nQLineEdit {  border: 1px solid #555555; }"
             )
             self.__layout.setRowVisible(2, True)
-            self.__layout.setRowVisible(3, True)
+            self.__quantity.setFocus()
+            self.ui.buttonBox.button(QDialogButtonBox.Ok).show()
 
     def show_error(self, message):
         QMessageBox.warning(self, "Validation Error", message)

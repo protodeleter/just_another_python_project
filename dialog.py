@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'dialog.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.12.0
+## Created by: Qt User Interface Compiler version 6.12.1
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -17,7 +17,7 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QAbstractButton, QAbstractSpinBox, QApplication, QDialog,
     QDialogButtonBox, QFormLayout, QLabel, QLineEdit,
-    QPushButton, QSizePolicy, QSpinBox, QWidget)
+    QSizePolicy, QSpinBox, QWidget)
 
 class Ui_Dialog(object):
     def setupUi(self, Dialog):
@@ -96,11 +96,6 @@ class Ui_Dialog(object):
 
         self.formLayout.setWidget(2, QFormLayout.ItemRole.LabelRole, self.quantity)
 
-        self.pushButton = QPushButton(self.formLayoutWidget)
-        self.pushButton.setObjectName(u"pushButton")
-
-        self.formLayout.setWidget(3, QFormLayout.ItemRole.LabelRole, self.pushButton)
-
 
         self.retranslateUi(Dialog)
         self.buttonBox.accepted.connect(Dialog.accept)
@@ -116,6 +111,5 @@ class Ui_Dialog(object):
         self.item_title.setPlaceholderText(QCoreApplication.translate("Dialog", u"Item title", None))
         self.quantity.setSpecialValueText("")
         self.quantity.setPrefix(QCoreApplication.translate("Dialog", u"Quantity ", None))
-        self.pushButton.setText(QCoreApplication.translate("Dialog", u"PushButton", None))
     # retranslateUi
 
