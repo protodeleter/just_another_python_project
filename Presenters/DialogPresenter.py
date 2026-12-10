@@ -1,8 +1,7 @@
 from PySide6.QtGui import QValidator
-from PySide6.QtWidgets import QMessageBox
 
-from Views.DialogView import DialogView
 from Services.validation import Validator
+from Views.DialogView import DialogView
 class DialogPresenter:
 
     __ui = None
@@ -16,45 +15,74 @@ class DialogPresenter:
 
     def __init__(self, view: DialogView, repository, mainpresenter):
         self.view = view
-
-
         self.view.ui.buttonBox.accepted.connect( self.on_submit )
-
         self.repository = repository
         self.__main_presenter = mainpresenter
-
         self.__ui = self.view.ui
-
         self.__quantity = self.__ui.quantity
         self.__item_title = self.__ui.item_title
         self.__barcode = self.__ui.barcodeLineEdit
+        # self.__ui.barcodeLineEdit.textChanged.connect(
+        #     self.view.on_first_field_changed
+        # )
 
-
-        self.__ui.barcodeLineEdit.textChanged.connect(
-            self.view.on_first_field_changed
+        self.__barcode.textChanged.connect(
+            self.on_first_field_changed
         )
 
-        self.__ui.item_title.textChanged.connect(
-            self.view.on_second_field_changed
+        self.__item_title.textChanged.connect(
+            self.on_second_field_changed
         )
 
+    def on_first_field_changed(self):
+        field = self.__barcode
+
+        validator = Validator()
+        state = validator.validate_barcode_field(field.text())
+
+        is_valid = state == QValidator.State.Acceptable
+
+        self.view.set_field_valid(field, is_valid)
+        self.view.show_field(1, is_valid)
+
+        if not is_valid:
+            self.view.show_field(2, False)
+            self.view.show_submit_button(False)
 
 
+    def on_second_field_changed(self):
+
+        field = self.__item_title
+        validator = Validator()
+        state = validator.validate_title(field.text())
+        is_valid = state == QValidator.State.Acceptable
 
 
+        self.view.set_field_valid(field, is_valid)
+        self.view.show_field(2, is_valid)
+        self.view.show_submit_button(True)
 
+        if not is_valid:
+            self.view.show_field(2, False)
+            self.view.show_submit_button(False)
 
     def on_submit(self):
-        value = self.__barcode.text()
-        value2 = self.__item_title.text()
-        value3 = self.__quantity.value()
+        if not self.__barcode.hasAcceptableInput():
+            self.view.show_error("Invalid barcode")
+            return
 
+        if not self.__item_title.hasAcceptableInput():
+            self.view.show_error("Invalid title")
+            return
 
-        data = {"barcode": value, "title": value2, "quantity": value3}
+        data = {
+            "barcode": self.__barcode.text(),
+            "title": self.__item_title.text(),
+            "quantity": self.__quantity.value()
+        }
 
         self.repository.insert_item(data)
         self.__main_presenter.load_items()
-
     def clear_all_fields(self):
         pass
 

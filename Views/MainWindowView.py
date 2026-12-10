@@ -22,6 +22,10 @@ class MainWindow(QMainWindow):
     def render_table(self, data):
         table = self.ui.tableWidget
 
+        table.setMaximumWidth(1200)
+
+        table.setMinimumWidth(800)
+        table.setMinimumHeight(600)
         table.setColumnCount(7)
         table.setRowCount(len(data))
 

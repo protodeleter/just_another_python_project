@@ -26,9 +26,15 @@ class DialogView(QDialog):
         self.__quantity = self.ui.quantity
         self.__layout = self.ui.formLayout
 
-        regex = QRegularExpression(r"^\d{10}$")
-        validator = QRegularExpressionValidator(regex, self.__barcode)
-        self.__barcode.setValidator(validator)
+
+        regex = QRegularExpression(r"\d{10}")
+        self.__barcode.setValidator(
+            QRegularExpressionValidator(regex, self)
+        )
+        validation_state, _, _ = self.__barcode.validator().validate(
+            self.__barcode.text(),
+            self.__barcode.cursorPosition()
+        )
         self.__barcode.setMaxLength(10)
 
         for row in range(1, self.__layout.rowCount()):
@@ -42,58 +48,30 @@ class DialogView(QDialog):
         self.__barcode.setFocus()
         self.__item_title.installEventFilter(self)
 
+    def set_field_valid(self, field, is_valid):
+        field.setProperty("invalid", not is_valid)
 
+        field.style().unpolish(field)
+        field.style().polish(field)
+        field.update()
 
-    def on_first_field_changed(self):
-        field = self.__barcode
+    def show_field(self, row, visible):
+        self.__layout.setRowVisible(row, visible)
 
-        validator = Validator()
-        # validator.validate(field.text(), field.cursorPosition())
-        validation_state = validator.validate_barcode_field(field.text())
-
-        if validation_state == QValidator.State.Intermediate:
-            field.setStyleSheet(
-                field.styleSheet() + "\nQLineEdit { border: 1px solid #ff4268; }"
-            )
-            self.__layout.setRowVisible(1, False)
-            self.__layout.setRowVisible(2, False)
-            self.ui.buttonBox.button(QDialogButtonBox.Ok).hide()
-        else:
-            field.setStyleSheet(
-                field.styleSheet() + "\nQLineEdit {  border: 1px solid #555555; }"
-            )
-            self.__layout.setRowVisible(1, True)
-            self.__item_title.setFocus()
-            self.ui.buttonBox.button(QDialogButtonBox.Ok).show()
+    def show_submit_button(self, visible):
+        self.ui.buttonBox.button(
+            QDialogButtonBox.Ok
+        ).setVisible(visible)
 
     def eventFilter(self, obj, event):
         if obj is self.__item_title:
             if event.type() == QEvent.Type.FocusIn:
                 print("Field received focus")
-
             elif event.type() == QEvent.Type.FocusOut:
                 print("Field lost focus")
-
         return super().eventFilter(obj, event)
 
-    def on_second_field_changed(self):
 
-        field = self.__item_title
-        validator = Validator()
-        validation_state = validator.validate_title(field.text())
-        if validation_state == QValidator.State.Intermediate:
-            field.setStyleSheet(
-                field.styleSheet() + "\nQLineEdit { border: 1px solid #ff4268; }"
-            )
-            self.__layout.setRowVisible(2, False)
-            self.ui.buttonBox.button(QDialogButtonBox.Ok).hide()
-        else:
-            field.setStyleSheet(
-                field.styleSheet() + "\nQLineEdit {  border: 1px solid #555555; }"
-            )
-            self.__layout.setRowVisible(2, True)
-            self.__quantity.setFocus()
-            self.ui.buttonBox.button(QDialogButtonBox.Ok).show()
 
     def show_error(self, message):
         QMessageBox.warning(self, "Validation Error", message)

@@ -9,6 +9,8 @@ class MainWindowPresenter:
         self.view.item_clicked.connect(self.on_item_clicked)
         self.view.ui.pushButton.clicked.connect(self.on_click)
 
+        self.repository.get_item(1)
+
     def load_items(self):
         data = self.repository.get_all_items()
         self.view.render_table(data)

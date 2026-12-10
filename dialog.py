@@ -56,6 +56,14 @@ class Ui_Dialog(object):
 "    border-radius: 4px;\n"
 "    padding: 10px;\n"
 "margin-bottom: 20px;\n"
+"}\n"
+"\n"
+"QLineEdit {\n"
+"    border: 1px solid #555555;\n"
+"}\n"
+"\n"
+"QLineEdit[invalid=\"true\"] {\n"
+"    border: 1px solid #ff4268;\n"
 "}")
 
         self.formLayout.setWidget(0, QFormLayout.ItemRole.FieldRole, self.barcodeLineEdit)
@@ -71,6 +79,14 @@ class Ui_Dialog(object):
 "    padding: 10px;\n"
 "	width: 100%;\n"
 "	margin-bottom: 20px;\n"
+"}\n"
+"\n"
+"QLineEdit {\n"
+"    border: 1px solid #555555;\n"
+"}\n"
+"\n"
+"QLineEdit[invalid=\"true\"] {\n"
+"    border: 1px solid #ff4268;\n"
 "}")
 
         self.formLayout.setWidget(1, QFormLayout.ItemRole.SpanningRole, self.item_title)

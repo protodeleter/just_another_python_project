@@ -82,6 +82,14 @@
     border-radius: 4px;
     padding: 10px;
 margin-bottom: 20px;
+}
+
+QLineEdit {
+    border: 1px solid #555555;
+}
+
+QLineEdit[invalid=&quot;true&quot;] {
+    border: 1px solid #ff4268;
 }</string>
       </property>
       <property name="placeholderText">
@@ -106,6 +114,14 @@ margin-bottom: 20px;
     padding: 10px;
 	width: 100%;
 	margin-bottom: 20px;
+}
+
+QLineEdit {
+    border: 1px solid #555555;
+}
+
+QLineEdit[invalid=&quot;true&quot;] {
+    border: 1px solid #ff4268;
 }</string>
       </property>
       <property name="placeholderText">

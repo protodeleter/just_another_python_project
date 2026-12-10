@@ -6,9 +6,18 @@ class ItemRepository:
         self.connection_factory = connection_factory
 
     def get_item(self, item_id):
-        pass
+        query = """SELECT * FROM items WHERE id = %s"""
 
+        with self.connection_factory() as conn:
+            cur = conn.cursor()
+            data = cur.execute(query, (item_id,))
+            res = data.fetchall()
+        cur.close()
+        conn.close()
 
+        print(res)
+
+        return res
 
     def delete_item(self, item_id):
         query = "DELETE FROM items WHERE id = %s;"
@@ -37,8 +46,6 @@ class ItemRepository:
 
 
     def insert_item(self, item_data):
-
-        print(item_data)
 
         barcode = item_data["barcode"]
         title = item_data["title"]
