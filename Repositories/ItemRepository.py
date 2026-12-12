@@ -15,9 +15,18 @@ class ItemRepository:
         cur.close()
         conn.close()
 
-        print(res)
-
         return res
+
+    def get_item_by_barcode(self, barcode):
+        query = """SELECT * FROM items WHERE barcode = %s"""
+        with self.connection_factory() as conn:
+            cur = conn.cursor()
+            data = cur.execute(query, (barcode,))
+            res = data.fetchall()
+            cur.close()
+            conn.close()
+            return res
+
 
     def delete_item(self, item_id):
         query = "DELETE FROM items WHERE id = %s;"
@@ -32,7 +41,22 @@ class ItemRepository:
 
 
     def update_item(self, item_id, item_data):
-        pass
+
+        title = item_data["title"]
+        quantity = item_data["quantity"]
+
+        print(quantity)
+        query = """UPDATE items SET title = %s , quantity = %s  WHERE id = %s;"""
+
+        with self.connection_factory() as conn:
+            cur = conn.cursor()
+            cur.execute(query, (title, quantity, item_id))
+            conn.commit()
+            cur.close()
+            conn.close()
+            return cur.rowcount
+
+
 
     def get_all_items(self):
         with self.connection_factory() as conn:

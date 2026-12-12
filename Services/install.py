@@ -4,7 +4,7 @@ import psycopg
 from psycopg import sql
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 DATABASE_URL = os.environ["DATABASE_URL"]
 DB_NAME = os.environ["DB_NAME"]
@@ -20,6 +20,9 @@ class Install:
 
     @staticmethod
     def install():
+
+        print(DATABASE_URL)
+
         Install.create_db()
         Install.create_tables()
 

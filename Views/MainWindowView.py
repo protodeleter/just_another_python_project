@@ -19,6 +19,8 @@ class MainWindow(QMainWindow):
         self.ui.setupUi(self)
         self.setWindowTitle("My Application")
 
+
+
     def render_table(self, data):
         table = self.ui.tableWidget
 
@@ -43,7 +45,7 @@ class MainWindow(QMainWindow):
                 )
 
             # Add button in column 6
-            button = QPushButton("Click Me")
+            button = QPushButton("Delete")
             table.setCellWidget(row_index, 6, button)
 
             button.clicked.connect(

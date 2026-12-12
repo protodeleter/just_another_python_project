@@ -19,6 +19,7 @@ class DialogView(QDialog):
         self.ui.setupUi(self)
 
         self.ui.buttonBox.button(QDialogButtonBox.Ok).hide()
+        self.ui.buttonBox.button(QDialogButtonBox.Apply).hide()
 
 
         self.__barcode = self.ui.barcodeLineEdit
@@ -40,10 +41,7 @@ class DialogView(QDialog):
         for row in range(1, self.__layout.rowCount()):
             self.__layout.setRowVisible(row, False)
 
-
         self.setTabOrder(self.__barcode, self.ui.item_title)
-        # self.setTabOrder(self.ui.nameInput, self.ui.quantityInput)
-        # self.setTabOrder(self.__item_title, self.__pushButton)
 
         self.__barcode.setFocus()
         self.__item_title.installEventFilter(self)
@@ -63,6 +61,11 @@ class DialogView(QDialog):
             QDialogButtonBox.Ok
         ).setVisible(visible)
 
+    def show_apply_button(self, visible):
+        self.ui.buttonBox.button(
+            QDialogButtonBox.Apply
+        ).setVisible(visible)
+
     def eventFilter(self, obj, event):
         if obj is self.__item_title:
             if event.type() == QEvent.Type.FocusIn:
@@ -71,7 +74,8 @@ class DialogView(QDialog):
                 print("Field lost focus")
         return super().eventFilter(obj, event)
 
-
-
+    def populate_fields(self, item_title, quantity):
+        self.__item_title.setText(item_title)
+        self.__quantity.setValue(quantity)
     def show_error(self, message):
         QMessageBox.warning(self, "Validation Error", message)
