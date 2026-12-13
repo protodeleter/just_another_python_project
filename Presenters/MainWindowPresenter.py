@@ -1,3 +1,4 @@
+from PySide6.QtWidgets import QFormLayout, QLineEdit
 
 from Views.DialogView import DialogView
 from Presenters.DialogPresenter import DialogPresenter
@@ -6,17 +7,35 @@ class MainWindowPresenter:
     def __init__(self, view, repository):
         self.view = view
         self.repository = repository
-        self.view.item_clicked.connect(self.on_item_clicked)
-        self.view.ui.pushButton.clicked.connect(self.on_click)
+        self.view.delete_button_clicked.connect(self.on_delete_clicked)
+        self.view.edit_button_clicked.connect(self.on_edit_clicked)
 
+        self.view.ui.pushButton.clicked.connect(self.on_click)
 
     def load_items(self):
         data = self.repository.get_all_items()
         self.view.render_table(data)
 
-    def on_item_clicked(self, item_id):
+    def on_delete_clicked(self, item_id):
         self.repository.delete_item(item_id)
         self.load_items()
+
+    def on_edit_clicked(self, item_id):
+
+        item_from_db = self.repository.get_item(item_id)
+
+        dialog = DialogView(self.view)
+
+        forml = dialog.findChild( QFormLayout)
+        item = forml.itemAt(1)
+        widget = item.widget()
+        widget.setText(item_from_db[0][3])
+        presenter = DialogPresenter(dialog,self.repository, self)
+        presenter.on_first_field_changed()
+
+        dialog.exec()
+
+
 
     def on_click(self):
         dialog = DialogView(self.view)

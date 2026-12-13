@@ -48,7 +48,6 @@ class DialogView(QDialog):
 
     def set_field_valid(self, field, is_valid):
         field.setProperty("invalid", not is_valid)
-
         field.style().unpolish(field)
         field.style().polish(field)
         field.update()
@@ -77,5 +76,9 @@ class DialogView(QDialog):
     def populate_fields(self, item_title, quantity):
         self.__item_title.setText(item_title)
         self.__quantity.setValue(quantity)
+
+
+
+
     def show_error(self, message):
         QMessageBox.warning(self, "Validation Error", message)

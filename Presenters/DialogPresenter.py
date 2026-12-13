@@ -1,6 +1,7 @@
 from os.path import exists
 
 from PySide6.QtGui import QValidator
+from PySide6.QtWidgets import QDialogButtonBox
 
 from Services.validation import Validator
 from Views.DialogView import DialogView
@@ -20,7 +21,11 @@ class DialogPresenter:
     def __init__(self, view: DialogView, repository, mainpresenter):
         self.view = view
         self.view.ui.buttonBox.accepted.connect( self.on_submit )
-        self.view.ui.buttonBox.clicked.connect( self.on_update )
+        apply_button = self.view.ui.buttonBox.button(
+            QDialogButtonBox.StandardButton.Apply
+        )
+
+        apply_button.clicked.connect(self.on_update)
         self.repository = repository
         self.__main_presenter = mainpresenter
         self.__ui = self.view.ui
@@ -38,6 +43,7 @@ class DialogPresenter:
         self.__item_title.textChanged.connect(
             self.on_second_field_changed
         )
+
 
 
     def item_exists(self, barcode):

@@ -1,4 +1,6 @@
 from Services import database
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 class ItemRepository:
 
@@ -44,13 +46,14 @@ class ItemRepository:
 
         title = item_data["title"]
         quantity = item_data["quantity"]
+        update_date = datetime.now(ZoneInfo("Asia/Jerusalem"))
 
-        print(quantity)
-        query = """UPDATE items SET title = %s , quantity = %s  WHERE id = %s;"""
+
+        query = """UPDATE items SET title = %s , quantity = %s, updated_at = %s  WHERE id = %s;"""
 
         with self.connection_factory() as conn:
             cur = conn.cursor()
-            cur.execute(query, (title, quantity, item_id))
+            cur.execute(query, (title, quantity, update_date, item_id))
             conn.commit()
             cur.close()
             conn.close()
