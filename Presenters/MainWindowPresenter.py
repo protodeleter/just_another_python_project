@@ -63,7 +63,7 @@ class MainWindowPresenter:
 
         item_from_db = self.repository.get_item(item_id)
 
-        Logger.log("Edit item clicked " + item_from_db[0][3])
+        Logger.log(f"Edit item clicked {item_from_db[0][3]}" )
 
         dialog = DialogView(self.view)
 
