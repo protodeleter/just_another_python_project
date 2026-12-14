@@ -28,7 +28,7 @@ class DialogView(QDialog):
         self.__layout = self.ui.formLayout
 
 
-        regex = QRegularExpression(r"\d{12}")
+        regex = QRegularExpression(r"\d{5,12}")
         self.__barcode.setValidator(
             QRegularExpressionValidator(regex, self)
         )
@@ -74,6 +74,7 @@ class DialogView(QDialog):
         return super().eventFilter(obj, event)
 
     def populate_fields(self, item_title, quantity):
+
         self.__item_title.setText(item_title)
         self.__quantity.setValue(quantity)
 

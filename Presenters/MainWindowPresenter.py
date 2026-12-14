@@ -55,7 +55,7 @@ class MainWindowPresenter:
 
     def on_delete_clicked(self, item_id):
         self.repository.delete_item(item_id)
-        Logger.log("Delete clicked " + item_id)
+        Logger.log(f"Delete clicked {item_id}")
         self.load_items()
 
     def on_edit_clicked(self, item_id):

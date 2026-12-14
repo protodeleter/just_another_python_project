@@ -1,5 +1,6 @@
 from os.path import exists
 
+from PySide6.QtCore import QTimer
 from PySide6.QtGui import QValidator
 from PySide6.QtWidgets import QDialogButtonBox
 
@@ -36,14 +37,20 @@ class DialogPresenter:
         #     self.view.on_first_field_changed
         # )
 
-        self.__barcode.textChanged.connect(
-            self.on_first_field_changed
-        )
+        # self.__barcode.textChanged.connect(
+        #     self.on_first_field_changed
+        # )
 
         self.__item_title.textChanged.connect(
             self.on_second_field_changed
         )
 
+        self.typing_timer = QTimer(self.view)
+        self.typing_timer.setSingleShot(True)
+        self.typing_timer.setInterval(300)  # milliseconds
+
+        self.__barcode.textChanged.connect(self.typing_timer.start)
+        self.typing_timer.timeout.connect(self.on_first_field_changed)
 
 
     def item_exists(self, barcode):
@@ -53,7 +60,6 @@ class DialogPresenter:
         if self.__existing:
             self.__item_id = existing[0][0]
         return self.__existing , existing
-
 
     def on_first_field_changed(self):
         field = self.__barcode
@@ -65,12 +71,15 @@ class DialogPresenter:
 
         self.__existing, exists = self.item_exists(value)
 
+
         self.view.show_apply_button(False)
 
         if self.__existing and is_valid:
             self.view.populate_fields(exists[0][1], exists[0][2])
             self.view.show_apply_button(True)
 
+        if not self.__existing:
+            self.view.populate_fields("", 1)
 
 
         self.view.set_field_valid(field, is_valid)
@@ -87,8 +96,6 @@ class DialogPresenter:
         validator = Validator()
         state = validator.validate_title(field.text())
         is_valid = state == QValidator.State.Acceptable
-
-
 
         self.view.set_field_valid(field, is_valid)
         self.view.show_field(2, is_valid)
@@ -116,14 +123,12 @@ class DialogPresenter:
             "quantity": self.__quantity.value()
         }
 
-        print(self.__item_id)
         self.repository.update_item(self.__item_id,data)
         self.__main_presenter.load_items()
 
 
-
-
     def on_submit(self):
+
         if not self.__barcode.hasAcceptableInput():
             self.view.show_error("Invalid barcode")
             return
@@ -140,6 +145,8 @@ class DialogPresenter:
 
         self.repository.insert_item(data)
         self.__main_presenter.load_items()
+
+
     def clear_all_fields(self):
         pass
 

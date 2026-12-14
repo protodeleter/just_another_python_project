@@ -1,6 +1,124 @@
-2026-12-14 15:04:35.248887  App started 
-2026-12-14 15:04:35.323909  Tried to get all items 
-2026-12-14 15:04:35.325590  Table rendered 
-2026-12-14 15:04:35.326089  Table rendered 
-2026-12-14 15:04:35.326599  Table rendered 
-2026-12-14 15:04:35.326858  Items loaded 
+2026-12-14 16:00:24.687839  App started 
+2026-12-14 16:00:24.706296  Tried to get all items 
+2026-12-14 16:00:24.707558  Table rendered 
+2026-12-14 16:00:24.708197  Table rendered 
+2026-12-14 16:00:24.708737  Table rendered 
+2026-12-14 16:00:24.709247  Table rendered 
+2026-12-14 16:00:24.709560  Items loaded 
+2026-12-14 16:00:26.249708  Tried to get item with item id 20 
+2026-12-14 16:00:26.250209  Edit item clicked 123123123123 
+2026-12-14 16:00:26.260625  Tried to get item with barcode 123123123123 
+2026-12-14 16:00:29.382378  Tried to get all items 
+2026-12-14 16:00:29.383437  Table rendered 
+2026-12-14 16:00:29.384145  Table rendered 
+2026-12-14 16:00:29.384774  Table rendered 
+2026-12-14 16:00:29.385362  Table rendered 
+2026-12-14 16:00:29.385661  Items loaded 
+2026-12-14 16:00:34.537742  Tried to get all items 
+2026-12-14 16:00:34.538751  Table rendered 
+2026-12-14 16:00:34.539563  Table rendered 
+2026-12-14 16:00:34.540151  Table rendered 
+2026-12-14 16:00:34.540766  Table rendered 
+2026-12-14 16:00:34.541067  Items loaded 
+2026-12-14 16:00:37.930857  Item removed 19 
+2026-12-14 16:00:37.931340  Delete clicked 19 
+2026-12-14 16:00:37.940216  Tried to get all items 
+2026-12-14 16:00:37.941273  Table rendered 
+2026-12-14 16:00:37.942060  Table rendered 
+2026-12-14 16:00:37.942827  Table rendered 
+2026-12-14 16:00:37.943178  Items loaded 
+2026-12-14 16:00:44.028601  Item removed 20 
+2026-12-14 16:00:44.029079  Delete clicked 20 
+2026-12-14 16:00:44.036910  Tried to get all items 
+2026-12-14 16:00:44.037989  Table rendered 
+2026-12-14 16:00:44.038648  Table rendered 
+2026-12-14 16:00:44.038932  Items loaded 
+2026-12-14 16:00:44.372102  Item removed 18 
+2026-12-14 16:00:44.372489  Delete clicked 18 
+2026-12-14 16:00:44.380246  Tried to get all items 
+2026-12-14 16:00:44.381391  Table rendered 
+2026-12-14 16:00:44.381763  Items loaded 
+2026-12-14 16:00:44.696157  Item removed 17 
+2026-12-14 16:00:44.696565  Delete clicked 17 
+2026-12-14 16:00:44.703829  Tried to get all items 
+2026-12-14 16:00:44.704520  Items loaded 
+2026-12-14 16:01:14.099392  Tried to get item with barcode 123 
+2026-12-14 16:01:14.833528  Tried to get item with barcode 123123 
+2026-12-14 16:01:17.128355  Tried to get item with barcode 123123123 
+2026-12-14 16:01:23.425035  Item Inserted 123123123 New Item 
+2026-12-14 16:01:23.433708  Tried to get all items 
+2026-12-14 16:01:23.434919  Table rendered 
+2026-12-14 16:01:23.435334  Items loaded 
+2026-12-14 16:01:23.435876  Add new item clicked 
+2026-12-14 16:01:28.176956  Tried to get item with item id 24 
+2026-12-14 16:01:28.177400  Edit item clicked 123123123 
+2026-12-14 16:01:28.186615  Tried to get item with barcode 123123123 
+2026-12-14 16:01:33.760710  Tried to get item with item id 24 
+2026-12-14 16:01:33.761291  Edit item clicked 123123123 
+2026-12-14 16:01:33.771217  Tried to get item with barcode 123123123 
+2026-12-14 16:01:43.215902  Tried to get all items 
+2026-12-14 16:01:43.216947  Table rendered 
+2026-12-14 16:01:43.217391  Items loaded 
+2026-12-14 16:01:52.338870  Tried to get item with barcode 321 
+2026-12-14 16:01:53.033650  Tried to get item with barcode 321321 
+2026-12-14 16:01:53.733341  Tried to get item with barcode 321321321 
+2026-12-14 16:02:05.712252  Item Inserted 321321321 Newest item 
+2026-12-14 16:02:05.721265  Tried to get all items 
+2026-12-14 16:02:05.722300  Table rendered 
+2026-12-14 16:02:05.723110  Table rendered 
+2026-12-14 16:02:05.723455  Items loaded 
+2026-12-14 16:02:05.723954  Add new item clicked 
+2026-12-14 16:02:28.858404  Item removed 24 
+2026-12-14 16:02:28.858858  Delete clicked 24 
+2026-12-14 16:02:28.866591  Tried to get all items 
+2026-12-14 16:02:28.867624  Table rendered 
+2026-12-14 16:02:28.868069  Items loaded 
+2026-12-14 16:02:29.026115  Item removed 25 
+2026-12-14 16:02:29.026524  Delete clicked 25 
+2026-12-14 16:02:29.034514  Tried to get all items 
+2026-12-14 16:02:29.035331  Items loaded 
+2026-12-14 16:03:33.490713  Tried to get item with barcode 123123 
+2026-12-14 16:03:34.128794  Tried to get item with barcode 123123123 
+2026-12-14 16:03:36.080205  Tried to get item with barcode 1231231 
+2026-12-14 16:03:36.440688  Tried to get item with barcode 123123 
+2026-12-14 16:03:37.002644  Tried to get item with barcode 12312 
+2026-12-14 16:03:37.439417  Tried to get item with barcode 1231 
+2026-12-14 16:03:37.810423  Tried to get item with barcode 123 
+2026-12-14 16:03:40.677124  Tried to get item with barcode 123123 
+2026-12-14 16:03:41.759069  Tried to get item with barcode 123123123 
+2026-12-14 16:03:46.778097  Item Inserted 123123123 new item 
+2026-12-14 16:03:46.789967  Tried to get all items 
+2026-12-14 16:03:46.791441  Table rendered 
+2026-12-14 16:03:46.792082  Items loaded 
+2026-12-14 16:03:46.792688  Add new item clicked 
+2026-12-14 16:03:50.565440  Tried to get item with barcode 321 
+2026-12-14 16:03:51.113342  Tried to get item with barcode 321321 
+2026-12-14 16:03:51.774840  Tried to get item with barcode 321321321 
+2026-12-14 16:04:00.195647  Item Inserted 321321321 new item2 
+2026-12-14 16:04:00.205376  Tried to get all items 
+2026-12-14 16:04:00.206654  Table rendered 
+2026-12-14 16:04:00.207496  Table rendered 
+2026-12-14 16:04:00.207903  Items loaded 
+2026-12-14 16:04:07.039081  Tried to get item with barcode 123 
+2026-12-14 16:04:07.660750  Tried to get item with barcode 123123 
+2026-12-14 16:04:08.658362  Tried to get item with barcode 123123123 
+2026-12-14 16:04:13.890266  Tried to get all items 
+2026-12-14 16:04:13.891443  Table rendered 
+2026-12-14 16:04:13.892354  Table rendered 
+2026-12-14 16:04:13.892729  Items loaded 
+2026-12-14 16:04:15.670933  Tried to get item with barcode 1231231231 
+2026-12-14 16:04:16.627168  Tried to get item with barcode 12312312312 
+2026-12-14 16:04:16.951225  Tried to get item with barcode 123123123123 
+2026-12-14 16:04:22.728098  Item Inserted 123123123123 fff 
+2026-12-14 16:04:22.739983  Tried to get all items 
+2026-12-14 16:04:22.741406  Table rendered 
+2026-12-14 16:04:22.742441  Table rendered 
+2026-12-14 16:04:22.743238  Table rendered 
+2026-12-14 16:04:22.743635  Items loaded 
+2026-12-14 16:04:22.744227  Add new item clicked 
+2026-12-14 16:04:39.738892  Item removed 28 
+2026-12-14 16:04:39.739440  Delete clicked 28 
+2026-12-14 16:04:39.747968  Tried to get all items 
+2026-12-14 16:04:39.749116  Table rendered 
+2026-12-14 16:04:39.749880  Table rendered 
+2026-12-14 16:04:39.750236  Items loaded 

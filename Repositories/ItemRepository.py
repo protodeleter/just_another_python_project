@@ -19,7 +19,7 @@ class ItemRepository:
             res = data.fetchall()
         cur.close()
         conn.close()
-        Logger.log("Tried to get item with item id" + item_id)
+        Logger.log(f"Tried to get item with item id {item_id}")
 
         return res
 
@@ -32,7 +32,7 @@ class ItemRepository:
             cur.close()
             conn.close()
 
-            Logger.log("Tried to get item with barcode" + barcode)
+            Logger.log(f"Tried to get item with barcode {barcode}")
 
             return res
 
@@ -46,7 +46,7 @@ class ItemRepository:
 
         cur.close()
         conn.close()
-        Logger.log("Item removed " + item_id)
+        Logger.log(f"Item removed {item_id}")
 
         return cur.rowcount  # Returns the number of deleted rows
 
