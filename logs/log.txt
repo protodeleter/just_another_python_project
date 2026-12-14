@@ -1,0 +1,52 @@
+2026-12-14 14:37:14.939328  App started 
+2026-12-14 14:37:14.956752  Tried to get all items 
+2026-12-14 14:37:14.957694  Table rendered 
+2026-12-14 14:37:14.958206  Table rendered 
+2026-12-14 14:37:14.958613  Table rendered 
+2026-12-14 14:37:14.958871  Items loaded 
+2026-12-14 14:37:20.578031  Barcode scanned 
+2026-12-14 14:37:20.587337  Tried to get item with barcode872390093517 
+2026-12-14 14:37:22.737441  Tried to get item with barcode8 
+2026-12-14 14:37:22.746176  Tried to get item with barcode87 
+2026-12-14 14:37:22.760478  Tried to get item with barcode872 
+2026-12-14 14:37:22.776789  Tried to get item with barcode8723 
+2026-12-14 14:37:22.792295  Tried to get item with barcode87239 
+2026-12-14 14:37:22.821903  Tried to get item with barcode872390 
+2026-12-14 14:37:22.829975  Tried to get item with barcode8723900 
+2026-12-14 14:37:22.840043  Tried to get item with barcode87239009 
+2026-12-14 14:37:22.857030  Tried to get item with barcode872390093 
+2026-12-14 14:37:22.873663  Tried to get item with barcode8723900935 
+2026-12-14 14:37:22.888365  Tried to get item with barcode87239009351 
+2026-12-14 14:37:22.904317  Tried to get item with barcode872390093517 
+2026-12-14 14:37:22.934722  Barcode scanned 
+2026-12-14 14:37:22.942525  Tried to get item with barcode872390093517 
+2026-12-14 14:37:28.200601  Tried to get all items 
+2026-12-14 14:37:28.201487  Table rendered 
+2026-12-14 14:37:28.202067  Table rendered 
+2026-12-14 14:37:28.202627  Table rendered 
+2026-12-14 14:37:28.202926  Items loaded 
+2026-12-14 14:37:32.939524  Barcode scanned 
+2026-12-14 14:37:32.950291  Tried to get item with barcode810114512616 
+2026-12-14 14:37:34.136711  Tried to get item with barcode8 
+2026-12-14 14:37:34.145627  Tried to get item with barcode81 
+2026-12-14 14:37:34.160516  Tried to get item with barcode810 
+2026-12-14 14:37:34.176367  Tried to get item with barcode8101 
+2026-12-14 14:37:34.192441  Tried to get item with barcode81011 
+2026-12-14 14:37:34.208547  Tried to get item with barcode810114 
+2026-12-14 14:37:34.224672  Tried to get item with barcode8101145 
+2026-12-14 14:37:34.240248  Tried to get item with barcode81011451 
+2026-12-14 14:37:34.257071  Tried to get item with barcode810114512 
+2026-12-14 14:37:34.272651  Tried to get item with barcode8101145126 
+2026-12-14 14:37:34.288783  Tried to get item with barcode81011451261 
+2026-12-14 14:37:34.306610  Tried to get item with barcode810114512616 
+2026-12-14 14:37:34.318236  Barcode scanned 
+2026-12-14 14:37:34.325653  Tried to get item with barcode810114512616 
+2026-12-14 14:37:40.657141  Tried to get item with barcode3 
+2026-12-14 14:37:40.665776  Tried to get item with barcode32 
+2026-12-14 14:37:40.680229  Tried to get item with barcode321 
+2026-12-14 14:37:40.696705  Tried to get item with barcode3218 
+2026-12-14 14:37:40.712457  Tried to get item with barcode32186 
+2026-12-14 14:37:40.728268  Tried to get item with barcode321867 
+2026-12-14 14:37:40.744638  Tried to get item with barcode3218679 
+2026-12-14 14:37:40.760178  Tried to get item with barcode32186798 
+2026-12-14 14:37:40.776530  Tried to get item with barcode321867988 

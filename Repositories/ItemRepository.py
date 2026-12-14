@@ -2,6 +2,9 @@ from Services import database
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
+from Services.logger import Logger
+
+
 class ItemRepository:
 
     def __init__(self, connection_factory):
@@ -16,6 +19,7 @@ class ItemRepository:
             res = data.fetchall()
         cur.close()
         conn.close()
+        Logger.log("Tried to get item with item id" + item_id)
 
         return res
 
@@ -27,6 +31,9 @@ class ItemRepository:
             res = data.fetchall()
             cur.close()
             conn.close()
+
+            Logger.log("Tried to get item with barcode" + barcode)
+
             return res
 
 
@@ -39,6 +46,8 @@ class ItemRepository:
 
         cur.close()
         conn.close()
+        Logger.log("Item removed " + item_id)
+
         return cur.rowcount  # Returns the number of deleted rows
 
 
@@ -68,6 +77,7 @@ class ItemRepository:
             res = data.fetchall()
         cur.close()
         conn.close()
+        Logger.log("Tried to get all items")
 
         return res
 
@@ -84,4 +94,6 @@ class ItemRepository:
                     'INSERT INTO public."items" (title, quantity, barcode) VALUES (%s, %s, %s)',
                     (title, quantity, barcode)
                 )
+                Logger.log("Item Inserted " + barcode + " " + title)
+
 

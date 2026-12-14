@@ -1,5 +1,6 @@
-from PySide6.QtWidgets import QFormLayout, QLineEdit
+from PySide6.QtWidgets import QFormLayout, QLineEdit, QApplication, QDialog
 
+from Services.logger import Logger
 from Views.DialogView import DialogView
 from Presenters.DialogPresenter import DialogPresenter
 
@@ -12,17 +13,44 @@ class MainWindowPresenter:
 
         self.view.ui.pushButton.clicked.connect(self.on_click)
 
+    def close_all_dialogs(self):
+        for widget in QApplication.topLevelWidgets():
+            if isinstance(widget, QDialog):
+                widget.close()
+
+
+    def on_barcode_scanned(self, barcode):
+
+        self.close_all_dialogs()
+
+        dialog = DialogView(self.view)
+
+        Logger.log("Barcode scanned")
+
+        dialog_presenter = DialogPresenter(
+            dialog, self.repository, self
+        )
+
+        dialog.ui.barcodeLineEdit.setText(barcode)
+        dialog.exec()
+
+
     def load_items(self):
         data = self.repository.get_all_items()
         self.view.render_table(data)
+        Logger.log("Items loaded")
 
     def on_delete_clicked(self, item_id):
         self.repository.delete_item(item_id)
+        Logger.log("Delete clicked " + item_id)
         self.load_items()
 
     def on_edit_clicked(self, item_id):
 
+
         item_from_db = self.repository.get_item(item_id)
+
+        Logger.log("Edit item clicked " + item_from_db[0][3])
 
         dialog = DialogView(self.view)
 
@@ -41,5 +69,7 @@ class MainWindowPresenter:
         dialog = DialogView(self.view)
         presenter = DialogPresenter(dialog,self.repository, self)
         dialog.exec()
+        Logger.log("Add new item clicked")
+
 
         # self.repository.add_contact(name, email)

@@ -5,7 +5,9 @@ from PySide6.QtWidgets import QApplication
 from Presenters.MainWindowPresenter import MainWindowPresenter
 from Repositories.ItemRepository import ItemRepository
 from Services import database
+from Services.barcode_scanner import BarcodeScanner
 from Services.database import get_connection
+from Services.logger import Logger
 from Views.MainWindowView import MainWindow
 from Services.install import Install
 
@@ -26,15 +28,22 @@ from Services.install import Install
 
 
 def main():
-
     Install.install()
-
+    logger = Logger()
     app = QApplication(sys.argv)
     main_view = MainWindow()
     repository = ItemRepository(get_connection)
     presenter = MainWindowPresenter(main_view, repository)
     presenter.load_items()
     main_view.show()
+    scanner = BarcodeScanner()
+
+    app.installEventFilter(scanner)
+
+    scanner.scanned.connect(
+        presenter.on_barcode_scanned
+    )
+
     return app.exec()
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@ class DialogView(QDialog):
         self.__layout = self.ui.formLayout
 
 
-        regex = QRegularExpression(r"\d{10}")
+        regex = QRegularExpression(r"\d{12}")
         self.__barcode.setValidator(
             QRegularExpressionValidator(regex, self)
         )
@@ -36,7 +36,7 @@ class DialogView(QDialog):
             self.__barcode.text(),
             self.__barcode.cursorPosition()
         )
-        self.__barcode.setMaxLength(10)
+        self.__barcode.setMaxLength(12)
 
         for row in range(1, self.__layout.rowCount()):
             self.__layout.setRowVisible(row, False)

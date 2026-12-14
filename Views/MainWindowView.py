@@ -1,4 +1,4 @@
-from logging import log
+
 
 from PySide6.QtCore import Signal, Qt
 from PySide6.QtWidgets import (
@@ -6,7 +6,10 @@ from PySide6.QtWidgets import (
     QPushButton,
     QTableWidgetItem, QDialog,
 )
+
+from Services.logger import Logger
 from ui_mainwindow import Ui_MainWindow
+from PySide6.QtGui import QKeyEvent
 
 
 class MainWindow(QMainWindow):
@@ -17,7 +20,16 @@ class MainWindow(QMainWindow):
         self.button = None
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
-        self.setWindowTitle("My Application")
+        self.setWindowTitle("Inventory Management")
+        Logger.log("App started")
+
+
+    def keyPressEvent(self, event: QKeyEvent):
+        if event.key() == Qt.Key.Key_F2:
+            print("F2 pressed")
+
+        super().keyPressEvent(event)
+
 
     def render_table(self, data):
         table = self.ui.tableWidget
@@ -52,8 +64,7 @@ class MainWindow(QMainWindow):
             table.setCellWidget(row_index, 6, button)
             table.setCellWidget(row_index, 7, button2)
 
-
-
+            Logger.log("Table rendered")
 
             button.clicked.connect(
                 lambda checked=False, item_id=record[0]:
