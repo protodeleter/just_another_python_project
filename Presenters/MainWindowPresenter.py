@@ -1,3 +1,5 @@
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QKeyEvent, QShortcut, QKeySequence
 from PySide6.QtWidgets import QFormLayout, QLineEdit, QApplication, QDialog
 
 from Services.logger import Logger
@@ -12,6 +14,18 @@ class MainWindowPresenter:
         self.view.edit_button_clicked.connect(self.on_edit_clicked)
 
         self.view.ui.pushButton.clicked.connect(self.on_click)
+        self.shortcut = QShortcut(
+            QKeySequence("F2"),
+            self.view
+        )
+
+        self.shortcut.activated.connect(self.open_dialog)
+
+    def open_dialog(self):
+        dialog = DialogView(self.view)
+        presenter = DialogPresenter(dialog, self.repository, self)
+        dialog.exec()
+
 
     def close_all_dialogs(self):
         for widget in QApplication.topLevelWidgets():
@@ -22,7 +36,6 @@ class MainWindowPresenter:
     def on_barcode_scanned(self, barcode):
 
         self.close_all_dialogs()
-
         dialog = DialogView(self.view)
 
         Logger.log("Barcode scanned")

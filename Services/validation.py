@@ -7,7 +7,7 @@ class Validator(QValidator):
     def validate_barcode_field(value):
 
         barcode = int(value)
-        if len(str(abs(barcode))) >= 12:
+        if len(str(abs(barcode))) >= 5:
             return QValidator.State.Acceptable
 
         return QValidator.State.Intermediate

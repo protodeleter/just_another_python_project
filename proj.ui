@@ -71,6 +71,9 @@
     <property name="text">
      <string>Add Item</string>
     </property>
+    <property name="icon">
+     <iconset theme="list-add"/>
+    </property>
    </widget>
   </widget>
   <widget class="QMenuBar" name="menubar"/>

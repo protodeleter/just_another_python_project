@@ -9,7 +9,8 @@ from PySide6.QtWidgets import (
 
 from Services.logger import Logger
 from ui_mainwindow import Ui_MainWindow
-from PySide6.QtGui import QKeyEvent
+from PySide6.QtGui import QKeyEvent, QIcon
+import qtawesome as qta
 
 
 class MainWindow(QMainWindow):
@@ -17,6 +18,10 @@ class MainWindow(QMainWindow):
     edit_button_clicked = Signal(int)
     def __init__(self):
         super().__init__()
+
+        self.setWindowIcon(
+            qta.icon("fa6s.box")
+        )
         self.button = None
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
@@ -24,11 +29,6 @@ class MainWindow(QMainWindow):
         Logger.log("App started")
 
 
-    def keyPressEvent(self, event: QKeyEvent):
-        if event.key() == Qt.Key.Key_F2:
-            print("F2 pressed")
-
-        super().keyPressEvent(event)
 
 
     def render_table(self, data):
@@ -60,7 +60,11 @@ class MainWindow(QMainWindow):
 
             # Add button in column 6
             button = QPushButton("Delete")
+            button.setIcon(qta.icon("fa6s.trash-can", color="white"))
+
             button2 = QPushButton("Edit")
+            button2.setIcon(    qta.icon("fa6s.pen-to-square", color="white"))
+
             table.setCellWidget(row_index, 6, button)
             table.setCellWidget(row_index, 7, button2)
 
